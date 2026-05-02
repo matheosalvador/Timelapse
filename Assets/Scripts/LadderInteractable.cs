@@ -8,16 +8,18 @@ public class LadderInteractable : MonoBehaviour, IInteractable
     private float originalGravityScale;
     private PlayerMovement playerMovement;
     private LadderMovement ladderMovement;
+    public GameObject player;
     void Awake()
     {
-        rb = GameObject.FindWithTag("Player").GetComponent<Rigidbody2D>();
+        rb = player.GetComponent<Rigidbody2D>();
         originalGravityScale = rb.gravityScale;
-        playerMovement = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
-        ladderMovement = GameObject.FindWithTag("Player").GetComponent<LadderMovement>();
+        playerMovement = player.GetComponent<PlayerMovement>();
+        ladderMovement = player.GetComponent<LadderMovement>();
     }
     public void Interact()
     {
         if (isLadder){
+            rb.linearVelocity = Vector2.zero;
             isClimbing = !isClimbing;
             if (isClimbing){
                 rb.gravityScale = 0f;

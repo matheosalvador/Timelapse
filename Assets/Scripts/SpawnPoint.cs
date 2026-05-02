@@ -6,8 +6,10 @@ public class SpawnPoint : MonoBehaviour
     {
         if(collision.CompareTag("Player"))
         {
-            KillPlayer.instance.respawnPoint = this.transform;
-            Debug.Log("Set Respawn Point");
+            SoundManager.Instance.PlaySound2D("checkpoint");
+            GameManager.Instance.hasSpawnPoint = true;
+            GameManager.Instance.SetSpawnPoint(transform.position);
+            GameManager.Instance.SaveDeadMonsters();
         }
     }
 }

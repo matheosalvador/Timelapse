@@ -6,6 +6,12 @@ TagManager:
   tags:
   - KillPlayer
   - Ladder
+  - Arrow
+  - RopeSegment
+  - ray
+  - KillMonster
+  - monster
+  - fall
   layers:
   - Default
   - TransparentFX

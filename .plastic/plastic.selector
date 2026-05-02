@@ -1,3 +1,3 @@
 repository "Timelapse/Timelapse@9072329879743@cloud"
   path "/"
-    smartbranch "/main/develop/US13"
+    smartbranch "/main/develop/LevelDesign"

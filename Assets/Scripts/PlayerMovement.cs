@@ -10,9 +10,9 @@ public class PlayerMovement : MonoBehaviour {
     private bool isGrounded;
     private bool isJumping;
     private bool doubleJump;
-
     [Header("Movement Settings")]
     [SerializeField] public float speed = 5f;
+    [SerializeField] public float airSpeed = 5f;
     [SerializeField] public float jumpForce = 5f;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = 0.2f;
@@ -38,8 +38,10 @@ public class PlayerMovement : MonoBehaviour {
         moveInput = InputActions.Player.Move.ReadValue<float>();
         if (InputActions.Player.Jump.triggered) {
             if (isGrounded) {
+                SoundManager.Instance.PlaySound2D("jump");
                 isJumping = true;
             } else if (doubleJump) {
+                SoundManager.Instance.PlaySound2D("double jump");
                 isJumping = true;
                 doubleJump = false;
             }
@@ -47,29 +49,44 @@ public class PlayerMovement : MonoBehaviour {
         }
 
     }
-
+    public bool GetIsGrounded() {
+        return isGrounded;
+    }
     void FixedUpdate() {
-        rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        if (isGrounded){
+            rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
+        }
         if (isGrounded) {
             doubleJump = true;
         }
-        if (moveInput > 0) {
-            sr.flipX = false;
-        } else if (moveInput < 0) {
-            sr.flipX = true;
+        if (moveInput != 0) {
+            if (moveInput > 0) {
+                sr.flipX = false;
+            } else {
+                sr.flipX = true;
+            }
+            if (isGrounded)
+            {
+                rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
+            }
+            else
+            {
+                rb.AddForce(new Vector2(moveInput * airSpeed, 0f), ForceMode2D.Impulse);
+            }
         }
         if (isJumping) {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.linearVelocity = new Vector2(moveInput * speed, 0f);
             rb.AddForce(new Vector2(0f, jumpForce), ForceMode2D.Impulse);
             isJumping = false;
         }
 
     }
     void OnDrawGizmosSelected() {
-        if (groundCheck != null) {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
-        }
+    if (groundCheck != null) {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
+}
+
 }
